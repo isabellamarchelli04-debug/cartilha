@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartilha Digital - Faculdade Galileu</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0070f3',
+                            600: '#005bc2',
+                            700: '#004aa6',
+                            900: '#0c2340',
+                        },
+                        accent: {
+                            500: '#f5a623',
+                            600: '#d98200',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts para tipografia limpa -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1329;
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Personalização da barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1329;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- Contentor de Notificações Flutuantes (Toast) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4"></div>
+
+    <!-- Cabeçalho / Progresso do Leitor -->
+    <header class="sticky top-0 z-50 glass-dark border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 text-white p-2 rounded-lg font-bold text-sm tracking-wider shadow-lg shadow-brand-500/20">
+                    GF
+                </div>
+                <div>
+                    <h1 class="text-xs md:text-sm font-bold text-slate-200 tracking-wide uppercase">Faculdade Galileu</h1>
+                    <p class="text-[10px] text-slate-400">Projeto de Extensão Académica • Direito</p>
+                </div>
+            </div>
+            
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-100 border border-brand-500/20" id="current-step-badge">
+                Capítulo 1 de 7
+            </span>
+        </div>
+        <!-- Barra de Progresso Superior -->
+        <div class="w-full bg-slate-800 h-1">
+            <div id="progress-bar" class="bg-gradient-to-r from-brand-500 to-cyan-400 h-1 transition-all duration-500 ease-out" style="width: 14%"></div>
+        </div>
+    </header>
+
+    <!-- Contentor Principal do E-book -->
+    <main class="flex-grow flex items-center justify-center py-6 px-4 md:px-8 max-w-4xl mx-auto w-full">
+        
+        <!-- CARD DA CARTILHA INTERATIVA -->
+        <div class="w-full glass rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden flex flex-col min-h-[580px] justify-between relative border border-slate-800">
+            
+            <!-- CAPA (Passo 1) -->
+            <div id="step-1" class="step-container p-6 md:p-10 flex flex-col items-center text-center justify-center space-y-6 flex-grow">
+                <div class="relative w-28 h-28 flex items-center justify-center rounded-full bg-slate-900/50 border border-brand-500/30 shadow-2xl animate-pulse">
+                    <svg class="w-16 h-16 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyan-500/20 animate-spin" style="animation-duration: 15s;"></div>
+                </div>
+
+                <div class="space-y-3 max-w-lg">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-100 border border-brand-500/30 uppercase tracking-widest">Projeto de Extensão • Direito</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight leading-none">
+                        FAKE NEWS <br><span class="text-brand-500">EM SAÚDE</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm md:text-base">
+                        Como identificar desinformação e riscos jurídicos. Uma iniciativa de sensibilização desenvolvida pelos estudantes da <strong>Faculdade Galileu de Botucatu</strong>.
+                    </p>
+                </div>
+
+                <div class="pt-4 flex justify-center w-full max-w-sm">
+                    <button onclick="goToStep(2)" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 px-8 rounded-xl shadow-lg shadow-brand-500/20 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center space-x-2">
+                        <span>Iniciar Leitura</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- O QUE SÃO FAKE NEWS EM SAÚDE (Passo 2) -->
+            <div id="step-2" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-red-500/10 text-red-400 p-2.5 rounded-xl border border-red-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Capítulo 01</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">O que são Fake News em Saúde?</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                        Fake news em saúde são <strong class="text-white">informações falsas ou intencionalmente distorcidas</strong> sobre a área médica. Elas focam-se principalmente em:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all duration-300">
+                            <span class="text-2xl block mb-2">💊</span>
+                            <h4 class="font-bold text-white mb-1 text-sm">Medicamentos</h4>
+                            <p class="text-xs text-slate-400">Promessas de fórmulas milagrosas sem fundamentação científica.</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all duration-300">
+                            <span class="text-2xl block mb-2">💉</span>
+                            <h4 class="font-bold text-white mb-1 text-sm">Vacinas</h4>
+                            <p class="text-xs text-slate-400">Boatos sem qualquer embasamento sobre efeitos secundários nocivos.</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all duration-300">
+                            <span class="text-2xl block mb-2">🧪</span>
+                            <h4 class="font-bold text-white mb-1 text-sm">Procedimentos</h4>
+                            <p class="text-xs text-slate-400">Indicação de terapias alternativas perigosas que atrasam a cura real.</p>
+                        </div>
+                    </div>
+
+                    <!-- Alerta de Consequências -->
+                    <div class="p-4 bg-red-950/20 border border-red-500/20 rounded-xl flex items-start space-x-3">
+                        <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-xs text-red-200 leading-relaxed">
+                            <span class="font-semibold text-red-400">Risco Real para a Vida:</span> Além dos danos físicos e da automedicação, quem cria ou partilha notícias falsas pode sofrer graves processos jurídicos e penais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMO IDENTIFICAR INFORMAÇÕES CONFIÁVEIS (Passo 3) -->
+            <div id="step-3" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-emerald-500/10 text-emerald-400 p-2.5 rounded-xl border border-emerald-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Capítulo 02</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Como identificar fontes confiáveis?</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        A melhor vacina contra a mentira é a <strong class="text-white">verificação minuciosa dos factos</strong>. Utilize sempre o filtro dos 4 pilares:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-start space-x-3 p-3.5 rounded-xl bg-slate-900/40 border border-slate-800">
+                            <span class="text-xl">🏢</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Órgãos Oficiais</h4>
+                                <p class="text-xs text-slate-400">Ministério da Saúde, ANVISA, Secretarias de Saúde e a OMS são as referências primárias.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3.5 rounded-xl bg-slate-900/40 border border-slate-800">
+                            <span class="text-xl">👩‍⚕️</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Profissionais Habilitados</h4>
+                                <p class="text-xs text-slate-400">Consulte médicos, farmacêuticos, enfermeiros e conselhos de saúde de confiança.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3.5 rounded-xl bg-slate-900/40 border border-slate-800">
+                            <span class="text-xl">🔬</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Evidências Científicas</h4>
+                                <p class="text-xs text-slate-400">Estudos oficiais, pesquisas revistas por pares e plataformas científicas reconhecidas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3.5 rounded-xl bg-slate-900/40 border border-slate-800">
+                            <span class="text-xl">🛑</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Atenção a "Curas Milagrosas"</h4>
+                                <p class="text-xs text-slate-400">Soluções ultra-rápidas, secretas ou fáceis demais são quase sempre fraudes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERIFICADOR INTERATIVO (Passo 4) -->
+            <div id="step-4" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-brand-500/10 text-brand-400 p-2.5 rounded-xl border border-brand-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Verificador Académico</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Análise de Risco de Fake News</h3>
+                        </div>
+                    </div>
+
+                    <!-- Formulário do Quiz -->
+                    <div class="bg-slate-950/50 p-4 rounded-2xl border border-slate-800 space-y-4 text-xs md:text-sm">
+                        <!-- Campo da Notícia -->
+                        <div class="space-y-1">
+                            <label class="font-semibold text-slate-200 block">Qual é a notícia/mensagem que recebeu?</label>
+                            <input id="news-headline" type="text" placeholder="Ex: Chá de boldo cura vírus em 24 horas" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs md:text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <!-- Pergunta 1 -->
+                            <div class="space-y-1">
+                                <label class="font-semibold text-slate-300 block">1. Menciona fontes oficiais?</label>
+                                <select id="q1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                                    <option value="no-risk">Sim, cita o Ministério da Saúde ou ANVISA</option>
+                                    <option value="risk">Não, cita apenas "médicos dizem" ou "partilhado por um amigo"</option>
+                                </select>
+                            </div>
+                            <!-- Pergunta 2 -->
+                            <div class="space-y-1">
+                                <label class="font-semibold text-slate-300 block">2. Promete uma cura milagrosa?</label>
+                                <select id="q2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                                    <option value="no-risk">Não, foca em métodos científicos e prevenção</option>
+                                    <option value="risk">Sim, promete resultados milagrosos ou imediatos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="quiz-error-msg" class="hidden text-xs text-red-400 font-semibold animate-pulse"></div>
+
+                        <!-- Botões de Ação -->
+                        <div class="flex gap-2">
+                            <button onclick="calculateRisk()" class="flex-grow bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 rounded-xl transition duration-300 text-xs">
+                                Analisar Mensagem
+                            </button>
+                            <button id="btn-publish-news" onclick="publishNews()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl transition duration-300 text-xs">
+                                Publicar no Mural Coletivo 📢
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resultado da Análise -->
+                    <div id="risk-result" class="hidden p-4 rounded-xl text-center border">
+                        <!-- Preenchido via Javascript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- MURAL COLABORATIVO (Passo 5) -->
+            <div id="step-5" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-cyan-500/10 text-cyan-400 p-2.5 rounded-xl border border-cyan-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Faculdade Galileu de Botucatu</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Mural de Notícias Analisadas</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs md:text-sm">
+                        Veja as notícias enviadas e testadas de forma colaborativa pelos leitores desta cartilha digital:
+                    </p>
+
+                    <!-- Feed de Notícias do Firestore/Nuvem -->
+                    <div id="news-wall-feed" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center text-slate-500 text-xs font-semibold">
+                            A procurar registos em tempo real...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RISCOS JURÍDICOS E LEIS (Passo 6) -->
+            <div id="step-6" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-amber-500/10 text-amber-400 p-2.5 rounded-xl border border-amber-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 009 11.571V9a4 4 0 00-4-4.984M19 11c0 3.517 1.009 6.799 2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0115 11.571V9a4 4 0 014-4.984m-7 8c.29 0 .5-.1l.68-.3a.62.62 0 00.33-.53V10a.5.5 0 00-.5-.5h-.34a1 1 0 01-.84-.44l-.26-.41a.5.5 0 00-.84 0l-.26.41a1 1 0 01-.84.44H10a.5.5 0 00-.5.5v1.67c0 .24.13.46.33.53l.68.3a.98.98 0 00.68.1z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Capítulo 03</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Riscos Jurídicos e Leis</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                        Compartilhar desinformação <strong class="text-amber-400">pode gerar consequências graves</strong>. Os estudantes de Direito da Galileu organizaram as principais normas aplicáveis:
+                    </p>
+
+                    <!-- Accordion das Leis -->
+                    <div class="space-y-2 max-h-64 overflow-y-auto pr-2">
+                        <!-- Difamação -->
+                        <div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                            <button onclick="toggleAccordion('law-1')" class="w-full text-left px-4 py-3 font-semibold text-slate-200 flex justify-between items-center text-sm">
+                                <span>Art. 139 (Código Penal) - Difamação</span>
+                                <svg id="icon-law-1" class="w-4 h-4 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div id="content-law-1" class="hidden px-4 pb-4 text-xs text-slate-400 leading-relaxed space-y-1">
+                                <p><strong class="text-white">Pena:</strong> Detenção de 3 meses a 1 ano, e multa.</p>
+                                <p>Espalhar boatos falsos que ataquem publicamente a reputação de um médico, hospital ou clínica.</p>
+                            </div>
+                        </div>
+
+                        <!-- Injúria -->
+                        <div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                            <button onclick="toggleAccordion('law-2')" class="w-full text-left px-4 py-3 font-semibold text-slate-200 flex justify-between items-center text-sm">
+                                <span>Art. 140 (Código Penal) - Injúria</span>
+                                <svg id="icon-law-2" class="w-4 h-4 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div id="content-law-2" class="hidden px-4 pb-4 text-xs text-slate-400 leading-relaxed space-y-1">
+                                <p><strong class="text-white">Pena:</strong> Detenção de 1 a 6 meses, ou multa.</p>
+                                <p>Ofender diretamente a honra subjetiva e a dignidade de qualquer profissional de saúde.</p>
+                            </div>
+                        </div>
+
+                        <!-- Falsidade Ideológica -->
+                        <div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                            <button onclick="toggleAccordion('law-3')" class="w-full text-left px-4 py-3 font-semibold text-slate-200 flex justify-between items-center text-sm">
+                                <span>Art. 299 (Código Penal) - Falsidade Ideológica</span>
+                                <svg id="icon-law-3" class="w-4 h-4 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div id="content-law-3" class="hidden px-4 pb-4 text-xs text-slate-400 leading-relaxed space-y-1">
+                                <p><strong class="text-white">Pena:</strong> Reclusão de 1 a 5 anos.</p>
+                                <p>Falsificar receitas, carimbos, declarações ou assinaturas médicas em grupos digitais.</p>
+                            </div>
+                        </div>
+
+                        <!-- Provocação de Alarme -->
+                        <div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                            <button onclick="toggleAccordion('law-4')" class="w-full text-left px-4 py-3 font-semibold text-slate-200 flex justify-between items-center text-sm">
+                                <span>Art. 41 (LCP) - Provocação de Alarme</span>
+                                <svg id="icon-law-4" class="w-4 h-4 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div id="content-law-4" class="hidden px-4 pb-4 text-xs text-slate-400 leading-relaxed space-y-1">
+                                <p>Anunciar epidemias ou catástrofes inexistentes, gerando pânico público desnecessário.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPROMISSO, BOAS PRÁTICAS E GERADOR DE SELO (Passo 7) -->
+            <div id="step-7" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-emerald-500/10 text-emerald-400 p-2.5 rounded-xl border border-emerald-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Compromisso Público</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Selo de Combatente de Fake News</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs md:text-sm">
+                        Insira o seu nome para assinar o compromisso ético acadêmico e gerar o seu **Selo Digital de Combatente**:
+                    </p>
+
+                    <!-- Gerador de Certificado/Selo -->
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="user-name" type="text" placeholder="Escreva aqui o seu nome completo" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs md:text-sm text-white focus:outline-none focus:border-brand-500 flex-grow">
+                            <button onclick="generateBadge()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition-all duration-300">
+                                Gerar Meu Selo 🏆
+                            </button>
+                        </div>
+
+                        <!-- Notificação de Erros de digitação -->
+                        <div id="badge-error-msg" class="hidden text-xs text-red-400 font-semibold"></div>
+                        
+                        <!-- Visualizador do Selo Canvas e Imagem Salvável -->
+                        <div id="badge-display-container" class="hidden flex flex-col items-center justify-center pt-2 space-y-3">
+                            
+                            <!-- Canvas oculto para renderização -->
+                            <canvas id="badge-canvas" width="400" height="180" class="hidden"></canvas>
+                            
+                            <!-- Imagem gerada em tempo real para toque e salvamento -->
+                            <div class="relative group">
+                                <img id="badge-rendered-image" src="" alt="Selo de Combatente" class="rounded-xl shadow-2xl border border-slate-700 max-w-full hover:scale-[1.01] transition-all duration-300">
+                                <div class="absolute inset-0 bg-black/60 rounded-xl opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300 pointer-events-none">
+                                    <p class="text-white text-xs font-bold text-center px-4">📱 Toque e segure na imagem para salvar no telemóvel</p>
+                                </div>
+                            </div>
+                            
+                            <p class="text-[10px] text-slate-400 text-center">
+                                No celular, <strong>toque e segure</strong> o dedo na imagem acima para salvá-la diretamente na sua galeria de fotos!
+                            </p>
+
+                            <div class="flex gap-2 w-full justify-center">
+                                <a id="btn-download-badge" class="bg-brand-500 hover:bg-brand-600 text-white text-[11px] font-bold py-2.5 px-6 rounded-xl flex items-center gap-1.5 transition cursor-pointer shadow-lg shadow-brand-500/10">
+                                    <span>💾 Baixar Imagem do Selo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTATOS, CRÉDITOS E INFORMAÇÕES OFICIAIS COM QR CODE REAL (Passo 8) -->
+            <div id="step-8" class="step-container p-6 md:p-10 hidden flex flex-col justify-between flex-grow space-y-6">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-cyan-500/10 text-cyan-400 p-2.5 rounded-xl border border-cyan-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Canais de Apoio</span>
+                            <h3 class="text-xl md:text-2xl font-extrabold text-white">Contatos e Informações</h3>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Contatos -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2">
+                            <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                                🏛️ Ministério da Saúde
+                            </h4>
+                            <p class="text-xs text-slate-400">Canal oficial para verificação de fatos e informações em saúde.</p>
+                            <div class="flex flex-col gap-1.5 pt-1">
+                                <a href="https://www.gov.br/saude/pt-br" target="_blank" class="text-brand-400 hover:underline text-xs flex items-center gap-1">
+                                    🌐 gov.br/saude/pt-br
+                                </a>
+                                <span class="text-xs text-slate-300">📞 Disque Saúde: 136</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2">
+                            <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                                📍 Saúde Botucatu
+                            </h4>
+                            <p class="text-xs text-slate-400">Rua Major Matheus, 7A - Vila dos Lavradores.</p>
+                            <div class="flex flex-col gap-1.5 pt-1">
+                                <a href="mailto:saude@botucatu.sp.gov.br" class="text-brand-400 hover:underline text-xs flex items-center gap-1">
+                                    ✉️ saude@botucatu.sp.gov.br
+                                </a>
+                                <span class="text-xs text-slate-500">Botucatu - SP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gerador de QR Code Estático para Conteúdo Oficial -->
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex flex-col items-center shrink-0">
+                            <!-- QR Code estático apontando estritamente para o Ministério da Saúde (original do folheto) -->
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.gov.br%2Fsaude%2Fpt-br&color=0f172a&bgcolor=ffffff" alt="[QR Code Ministério da Saúde]" class="w-24 h-24 rounded-lg bg-white p-1 border-2 border-slate-700 shadow-lg">
+                            <span class="text-[9px] text-slate-500 mt-1 uppercase tracking-widest font-bold">Portal Oficial</span>
+                        </div>
+                        <div class="text-xs text-center sm:text-left space-y-2">
+                            <h5 class="font-bold text-white mb-0.5">Aponte a câmera do seu celular</h5>
+                            <p class="text-slate-400 leading-relaxed">
+                                Escaneie o código para acessar canais oficiais, notícias checadas e conteúdos validados cientificamente diretamente do portal do Ministério da Saúde.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER DO CARD (Navegação) -->
+            <div class="border-t border-slate-800 px-6 py-4 flex items-center justify-between bg-slate-950/40">
+                <button id="btn-prev" onclick="prevStep()" class="text-xs md:text-sm font-semibold text-slate-400 hover:text-white transition px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 disabled:opacity-30 disabled:pointer-events-none">
+                    Anterior
+                </button>
+                <div class="flex space-x-1" id="carousel-dots">
+                    <!-- Dots gerados dinamicamente por JS -->
+                </div>
+                <button id="btn-next" onclick="nextStep()" class="text-xs md:text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white transition px-4 py-2 rounded-lg shadow shadow-brand-500/20">
+                    Próximo
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé de Créditos Institucionais -->
+    <footer class="py-6 px-4 border-t border-slate-800 text-center glass-dark mt-auto">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+                <span>Orientação: <strong class="text-slate-200">Prof. Luiz Roberto Carboni Souza</strong></span>
+                <span>•</span>
+                <span>Curso: <strong class="text-slate-200">Direito</strong></span>
+                <span>•</span>
+                <span>Faculdade: <strong class="text-slate-200">Faculdade Galileu</strong></span>
+            </div>
+            
+            <div class="text-[10px] text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                <span class="font-bold uppercase text-slate-400 tracking-wider">Desenvolvido pelos alunos da Galileu de Botucatu:</span><br>
+                Lucas Cardoso • Daniel Carvalho • Diogo Martins • Sandyelly Bersi • Pedro Belizario • Nayara Thomazini • Jenifer Ramos • Isabella Marchelli • Iolanda Monaro • Yan Bento
+            </div>
+
+            <div class="text-[10px] text-slate-600">
+                © 2026 Faculdade Galileu de Botucatu. Educar também é proteger vidas.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK (Version 11.6.1 ES Modules) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Variáveis globais do Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'galileu-fakenews-saude';
+        let db, auth, user;
+
+        try {
+            const firebaseConfig = typeof __firebase_config !== 'undefined' 
+                ? JSON.parse(__firebase_config) 
+                : { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
+            
+            if (firebaseConfig.projectId) {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Autenticação em primeiro lugar (Regra Estrita 3)
+                const initAuth = async () => {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                };
+                initAuth();
+
+                onAuthStateChanged(auth, (currentUser) => {
+                    user = currentUser;
+                    if (user) {
+                        startCloudListeners();
+                    }
+                });
+            } else {
+                setupLocalFallback();
+            }
+        } catch (e) {
+            console.error("Erro na inicialização do Firebase:", e);
+            setupLocalFallback();
+        }
+
+        // Monitorização em tempo real do mural de desinformações públicas
+        function startCloudListeners() {
+            if (!user) return;
+
+            const newsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'verified_news');
+            onSnapshot(newsCollection, (snapshot) => {
+                const newsList = [];
+                snapshot.forEach(doc => {
+                    newsList.push({ id: doc.id, ...doc.data() });
+                });
+                // Ordenação local em Javascript (Regra Estrita 2)
+                newsList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderNewsFeed(newsList);
+            }, (error) => {
+                console.error("Erro ao obter notícias:", error);
+            });
+        }
+
+        window.publishNewsToCloud = async function(headline, risk) {
+            if (!db || !user) {
+                let localNews = JSON.parse(localStorage.getItem('news_wall_galileu') || '[]');
+                localNews.unshift({ headline, risk, timestamp: Date.now() });
+                localStorage.setItem('news_wall_galileu', JSON.stringify(localNews));
+                renderNewsFeed(localNews);
+                return;
+            }
+
+            try {
+                const newsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'verified_news');
+                await addDoc(newsCollection, {
+                    headline: headline,
+                    risk: risk,
+                    timestamp: Date.now()
+                });
+            } catch (e) {
+                console.error("Erro ao guardar notícia na nuvem:", e);
+            }
+        };
+
+        function setupLocalFallback() {
+            const initialMockNews = [
+                { headline: "Chá de boldo cura Covid em 24h", risk: "dangerous", timestamp: Date.now() - 3600000 },
+                { headline: "Portal de Vacinas do Ministério da Saúde", risk: "no-risk", timestamp: Date.now() - 7200000 }
+            ];
+            const local = localStorage.getItem('news_wall_galileu');
+            if (!local) {
+                localStorage.setItem('news_wall_galileu', JSON.stringify(initialMockNews));
+            }
+            renderNewsFeed(JSON.parse(localStorage.getItem('news_wall_galileu') || '[]'));
+        }
+
+        function renderNewsFeed(newsItems) {
+            const feedContainer = document.getElementById('news-wall-feed');
+            if (newsItems.length === 0) {
+                feedContainer.innerHTML = `<div class="p-4 bg-slate-900/60 rounded-xl text-center text-slate-500 text-xs font-semibold">Nenhuma notícia registrada no mural. Use o analisador do capítulo anterior para enviar a primeira!</div>`;
+                return;
+            }
+            feedContainer.innerHTML = newsItems.map(item => `
+                <div class="p-3.5 ${item.risk === 'dangerous' ? 'bg-red-950/15 border-red-500/20' : item.risk === 'risk' ? 'bg-amber-950/15 border-amber-500/20' : 'bg-emerald-950/15 border-emerald-500/20'} rounded-xl border flex items-center justify-between text-xs transition duration-300">
+                    <div class="space-y-0.5">
+                        <span class="font-bold block text-slate-200">"${item.headline}"</span>
+                        <span class="text-[10px] text-slate-400">Verificado por leitores</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase ${
+                        item.risk === 'dangerous' ? 'bg-red-500/10 text-red-400' : item.risk === 'risk' ? 'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400'
+                    }">
+                        ${item.risk === 'dangerous' ? '🔴 Extremamente Perigoso' : item.risk === 'risk' ? '🟡 Risco' : '🟢 Informação Verificada'}
+                    </span>
+                </div>
+            `).join('');
+        }
+    </script>
+
+    <script>
+        // Lógica de Navegação e Interface Geral
+        let currentStep = 1;
+        const totalSteps = 8;
+        const stepsTitles = [
+            "Capa Oficial",
+            "Capítulo 1 de 7",
+            "Capítulo 2 de 7",
+            "Análise Dinâmica",
+            "Mural Acadêmico",
+            "Capítulo 3 de 7",
+            "Selo de Combatente",
+            "Canais de Saúde"
+        ];
+
+        let lastCheckedHeadline = "";
+        let lastCheckedRisk = "";
+
+        // Alerta dinâmico na interface
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-xl border text-xs md:text-sm font-semibold text-white pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-3 ${
+                type === 'success' ? 'bg-emerald-600 border-emerald-500' : 'bg-brand-600 border-brand-500'
+            }`;
+            
+            toast.innerHTML = `
+                <span>${type === 'success' ? '✅' : '📢'}</span>
+                <span class="flex-grow">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            
+            btnPrev.disabled = currentStep === 1;
+            btnNext.innerText = currentStep === totalSteps ? "Recomeçar" : "Próximo";
+
+            document.getElementById('current-step-badge').innerText = stepsTitles[currentStep - 1];
+            const progressPercent = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            renderDots();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else {
+                currentStep = 1;
+                updateUI();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function goToStep(step) {
+            if (step >= 1 && step <= totalSteps) {
+                currentStep = step;
+                updateUI();
+            }
+        }
+
+        function renderDots() {
+            const container = document.getElementById('carousel-dots');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalSteps; i++) {
+                const dot = document.createElement('button');
+                dot.className = `w-1.5 h-1.5 md:w-2 md:h-2 rounded-full transition-all duration-300 ${i === currentStep ? 'bg-brand-500 w-3 md:w-4' : 'bg-slate-700 hover:bg-slate-500'}`;
+                dot.onclick = () => goToStep(i);
+                container.appendChild(dot);
+            }
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                document.querySelectorAll('[id^="content-law-"]').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('[id^="icon-law-"]').forEach(el => el.classList.remove('rotate-180'));
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function calculateRisk() {
+            const headlineInput = document.getElementById('news-headline');
+            const headline = headlineInput.value.trim();
+            const errMsg = document.getElementById('quiz-error-msg');
+
+            if (!headline) {
+                errMsg.innerText = "Por favor, introduza uma mensagem ou rumor para realizar o teste.";
+                errMsg.classList.remove('hidden');
+                return;
+            }
+            errMsg.classList.add('hidden');
+
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+
+            let risksCount = 0;
+            if (q1 === 'risk') risksCount++;
+            if (q2 === 'risk') risksCount++;
+
+            const resultContainer = document.getElementById('risk-result');
+            resultContainer.classList.remove('hidden');
+
+            const btnPublish = document.getElementById('btn-publish-news');
+            btnPublish.classList.remove('hidden');
+
+            lastCheckedHeadline = headline;
+
+            if (risksCount === 0) {
+                lastCheckedRisk = "no-risk";
+                resultContainer.className = "p-4 rounded-xl text-center border bg-emerald-950/20 border-emerald-500/30 text-emerald-200 mt-4 text-xs md:text-sm";
+                resultContainer.innerHTML = `
+                    <p class="font-bold text-emerald-400 mb-1">🟢 Informação Verificada</p>
+                    A mensagem refere fontes de entidades conhecidas e não faz promessas milagrosas. No entanto, verifique sempre os canais oficiais antes de repassar!
+                `;
+            } else if (risksCount === 1) {
+                lastCheckedRisk = "risk";
+                resultContainer.className = "p-4 rounded-xl text-center border bg-amber-950/20 border-amber-500/30 text-amber-200 mt-4 text-xs md:text-sm";
+                resultContainer.innerHTML = `
+                    <p class="font-bold text-amber-400 mb-1">🟡 Risco</p>
+                    Atenção! Esta informação não possui fontes robustas ou apresenta contradições. Evite compartilhar até verificar com um profissional de saúde.
+                `;
+            } else {
+                lastCheckedRisk = "dangerous";
+                resultContainer.className = "p-4 rounded-xl text-center border bg-red-950/20 border-red-500/30 text-red-200 mt-4 text-xs md:text-sm";
+                resultContainer.innerHTML = `
+                    <p class="font-bold text-red-400 mb-1">🔴 Extremamente Perigoso</p>
+                    Esta publicação apresenta riscos gravíssimos para a saúde pública (como prometer curas falsas ou desestimular a vacinação). <strong class="text-white block mt-1">NÃO COMPARTILHE SOB NENHUMA HIPÓTESE!</strong> Você pode ser juridicamente responsabilizado.
+                `;
+            }
+        }
+
+        function publishNews() {
+            if (!lastCheckedHeadline) return;
+            window.publishNewsToCloud(lastCheckedHeadline, lastCheckedRisk);
+            showToast("Notícia enviada com sucesso para o Mural Académico!");
+            
+            setTimeout(() => {
+                goToStep(5);
+            }, 300);
+        }
+
+        window.drawBadgeOnCanvas = function(name) {
+            const canvas = document.getElementById('badge-canvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#0070f3');
+            gradient.addColorStop(1, '#00f2fe');
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
+
+            ctx.fillStyle = 'rgba(0, 112, 243, 0.1)';
+            ctx.beginPath();
+            ctx.arc(60, 90, 40, 0, 2 * Math.PI);
+            ctx.fill();
+
+            ctx.strokeStyle = '#0070f3';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(60, 65);
+            ctx.lineTo(82, 73);
+            ctx.lineTo(82, 102);
+            ctx.quadraticCurveTo(60, 122, 60, 122);
+            ctx.quadraticCurveTo(38, 102, 38, 102);
+            ctx.lineTo(38, 73);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.strokeStyle = '#00f2fe';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(50, 90);
+            ctx.lineTo(58, 97);
+            ctx.lineTo(72, 82);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('COMBATENTE DE FAKE NEWS', 115, 52);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'italic 11px sans-serif';
+            ctx.fillText('Assinou o compromisso ético com a verdade científica:', 115, 75);
+
+            ctx.fillStyle = '#00f2fe';
+            ctx.font = 'bold 16px sans-serif';
+            let displayName = name.toUpperCase();
+            if (displayName.length > 22) displayName = displayName.substring(0, 20) + '...';
+            ctx.fillText(displayName, 115, 102);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '9px sans-serif';
+            ctx.fillText('Estudantes de Direito • Faculdade Galileu', 115, 132);
+            ctx.fillText('Projeto de Extensão Acadêmica', 115, 145);
+
+            const imgDataUrl = canvas.toDataURL("image/png");
+            const renderedImg = document.getElementById('badge-rendered-image');
+            renderedImg.src = imgDataUrl;
+
+            const downloadBtn = document.getElementById('btn-download-badge');
+            downloadBtn.href = imgDataUrl;
+            downloadBtn.download = `Selo-Combatente-${name.replace(/\s+/g, '-')}.png`;
+        }
+
+        async function generateBadge() {
+            const nameInput = document.getElementById('user-name');
+            const name = nameInput.value.trim();
+            const errMsg = document.getElementById('badge-error-msg');
+
+            if (!name) {
+                errMsg.innerText = "Por favor, introduza o seu nome completo para gerar o selo.";
+                errMsg.classList.remove('hidden');
+                return;
+            }
+            errMsg.classList.add('hidden');
+
+            document.getElementById('badge-display-container').classList.remove('hidden');
+            window.drawBadgeOnCanvas(name);
+
+            showToast("Selo gerado com sucesso! Toque e segure para salvá-lo.");
+        }
+
+        window.onload = function() {
+            updateUI();
+        };
+    </script>
+</body>
+</html>
